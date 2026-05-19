@@ -1,0 +1,23 @@
+# Node / Angular
+**/node_modules/
+**/dist/
+**/tmp/
+**/.sass-cache/
+**/*.suo
+**/*.ntvs*
+**/*.njsproj
+**/*.sln.docstates
+
+# .NET Core / C#
+**/bin/
+**/obj/
+**/publish/
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+App_Data/hospital_db.json
+
+# Operating System Files
+.DS_Store
+Thumbs.db
