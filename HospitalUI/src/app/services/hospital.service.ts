@@ -9,7 +9,6 @@ export interface Treatment {
   description: string;
   category: string;
   duration: string;
-  priceRange: string;
   imageUrl: string;
   benefits: string[];
 }
@@ -43,13 +42,4 @@ export class HospitalService {
     return this.http.post<ContactInquiry>(`${this.apiUrl}/contactinquiries`, inquiry);
   }
 
-  // Admin: Get all inquiries
-  getInquiries(): Observable<ContactInquiry[]> {
-    return this.http.get<ContactInquiry[]>(`${this.apiUrl}/contactinquiries`);
-  }
-
-  // Admin: Mark inquiry as read
-  markAsRead(id: string): Observable<ContactInquiry> {
-    return this.http.put<ContactInquiry>(`${this.apiUrl}/contactinquiries/${id}/read`, {});
-  }
 }

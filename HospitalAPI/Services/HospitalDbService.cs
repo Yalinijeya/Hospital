@@ -75,7 +75,6 @@ namespace HospitalAPI.Services
                     Description = "A rejuvenating full-body massage using warm, herb-infused oils customized to your unique dosha profile. Highly effective for stress, blood circulation, stiffness, and sleep quality.",
                     Category = "Massage & Rejuvenation",
                     Duration = "60 Minutes",
-                    PriceRange = "LKR 3,500 - 5,000",
                     ImageUrl = "massage.jpg",
                     Benefits = new List<string> { "Reduces anxiety and stress", "Relieves muscle soreness and joint stiffness", "Enhances blood circulation", "Promotes deep, restful sleep" }
                 },
@@ -86,7 +85,6 @@ namespace HospitalAPI.Services
                     Description = "A specialized therapy where warm medicated liquids or oils are poured in a continuous, gentle stream onto the forehead (the 'third eye'). Induces a deep state of relaxation.",
                     Category = "Massage & Rejuvenation",
                     Duration = "45 Minutes",
-                    PriceRange = "LKR 4,500 - 6,000",
                     ImageUrl = "shirodhara.jpg",
                     Benefits = new List<string> { "Relieves severe migraines and chronic headaches", "Combats insomnia and sleep disorders", "Calms the central nervous system", "Enhances focus and mental clarity" }
                 },
@@ -97,7 +95,6 @@ namespace HospitalAPI.Services
                     Description = "Gentle and completely safe traditional treatments focusing on children's health, common pediatric ailments, respiratory allergies, digestive strengthening, and natural immune system boosting.",
                     Category = "Children's Health",
                     Duration = "30 Minutes Consultation",
-                    PriceRange = "LKR 1,500 - 2,500",
                     ImageUrl = "children_health.jpg",
                     Benefits = new List<string> { "Treats recurrent coughs, colds, and asthma", "Improves appetite and nutrient absorption", "Boosts cognitive growth and bone strength", "100% safe, non-toxic herbal formulations" }
                 },
@@ -108,7 +105,6 @@ namespace HospitalAPI.Services
                     Description = "Comprehensive treatment targeting skeletal and joint disorders using Kizhi (herbal poultices) and local oil bastis. Specifically designed for arthritis, sciatica, and cervical spondylosis.",
                     Category = "Pain Management",
                     Duration = "60 Minutes",
-                    PriceRange = "LKR 3,000 - 4,500",
                     ImageUrl = "joint_pain.jpg",
                     Benefits = new List<string> { "Reduces joint inflammation and swelling", "Restores joint mobility and flexibility", "Provides relief from chronic back and neck pain", "Nourishes degenerate bone and cartilages" }
                 },
@@ -119,7 +115,6 @@ namespace HospitalAPI.Services
                     Description = "Detoxification plans and traditional external herbal pastes that address root causes of chronic skin diseases like eczema, psoriasis, acne, hives, and dry allergic rashes.",
                     Category = "Chronic Diseases",
                     Duration = "45 Minutes Consultation",
-                    PriceRange = "LKR 2,000 - 3,500",
                     ImageUrl = "skin_care.jpg",
                     Benefits = new List<string> { "Purifies blood and eliminates bodily toxins", "Controls itching, scaling, and skin redness", "Addresses root causes instead of temporary patches", "Restores healthy, radiant skin texture" }
                 },
@@ -130,7 +125,6 @@ namespace HospitalAPI.Services
                     Description = "The ultimate Siddha rejuvenation therapy designed to slow down cellular aging, restore energy reserves, balance the three doshas, and promote overall physical and mental longevity.",
                     Category = "General Wellness",
                     Duration = "75 Minutes",
-                    PriceRange = "LKR 5,000 - 7,500",
                     ImageUrl = "wellness.jpg",
                     Benefits = new List<string> { "Rejuvenates bodily cells and nervous network", "Retards premature aging processes", "Strengthens immune defenses", "Boosts metabolic fire and mental vitality" }
                 }

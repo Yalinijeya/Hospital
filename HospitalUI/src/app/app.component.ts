@@ -34,14 +34,6 @@ export class AppComponent implements OnInit {
   };
   isSubmittingForm = false;
 
-  // Admin Dashboard State
-  adminViewActive = false;
-  adminPassword = '';
-  isAdminAuthenticated = false;
-  inquiries: ContactInquiry[] = [];
-  isLoadingInquiries = false;
-  adminError = '';
-
   // Toast Notifications
   toasts: Toast[] = [];
 
@@ -74,7 +66,6 @@ export class AppComponent implements OnInit {
 
   // Smooth scroll to specific sections
   scrollTo(sectionId: string) {
-    this.adminViewActive = false; // Exit admin panel when navigating
     const el = document.getElementById(sectionId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -152,67 +143,6 @@ export class AppComponent implements OnInit {
     };
   }
 
-  // Admin Access Methods
-  toggleAdminView() {
-    this.adminViewActive = !this.adminViewActive;
-    if (this.adminViewActive) {
-      // Smooth scroll to main screen top so admin panel is highly visible
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
-  loginAdmin() {
-    // Elegant check: simple secure password for demonstration of brochure
-    if (this.adminPassword === 'sarmilan123') {
-      this.isAdminAuthenticated = true;
-      this.adminError = '';
-      this.fetchInquiries();
-      this.showToast('Welcome, Dr. T. Sarmilan. Dashboard unlocked.', 'success');
-    } else {
-      this.adminError = 'Incorrect Password. Please check the contact number or doctor details.';
-      this.showToast('Authentication failed.', 'error');
-    }
-  }
-
-  fetchInquiries() {
-    this.isLoadingInquiries = true;
-    this.hospitalService.getInquiries().subscribe(
-      (data) => {
-        this.inquiries = data;
-        this.isLoadingInquiries = false;
-      },
-      (error) => {
-        console.error('Error fetching inquiries.', error);
-        this.loadMockInquiries();
-        this.isLoadingInquiries = false;
-      }
-    );
-  }
-
-  markInquiryAsRead(id: string | undefined) {
-    if (!id) return;
-    this.hospitalService.markAsRead(id).subscribe(
-      () => {
-        const inq = this.inquiries.find(i => i.id === id);
-        if (inq) inq.isRead = true;
-        this.showToast('Message marked as read.', 'success');
-      },
-      (err) => {
-        // Fallback marker
-        const inq = this.inquiries.find(i => i.id === id);
-        if (inq) inq.isRead = true;
-        this.showToast('Message marked as read (Local).', 'success');
-      }
-    );
-  }
-
-  logoutAdmin() {
-    this.isAdminAuthenticated = false;
-    this.adminPassword = '';
-    this.adminViewActive = false;
-    this.showToast('Admin logged out safely.', 'success');
-  }
-
   // Toasts Utilities
   showToast(message: string, type: 'success' | 'error' = 'success') {
     this.toasts.push({ message, type });
@@ -230,7 +160,6 @@ export class AppComponent implements OnInit {
         description: "A rejuvenating full-body massage using warm, herb-infused oils customized to your unique dosha profile. Highly effective for stress, blood circulation, stiffness, and sleep quality.",
         category: "Massage & Rejuvenation",
         duration: "60 Minutes",
-        priceRange: "LKR 3,500 - 5,000",
         imageUrl: "massage.jpg",
         benefits: ["Reduces anxiety and stress", "Relieves muscle soreness and joint stiffness", "Enhances blood circulation", "Promotes deep, restful sleep"]
       },
@@ -240,7 +169,6 @@ export class AppComponent implements OnInit {
         description: "A specialized therapy where warm medicated liquids or oils are poured in a continuous, gentle stream onto the forehead (the 'third eye'). Induces a deep state of relaxation.",
         category: "Massage & Rejuvenation",
         duration: "45 Minutes",
-        priceRange: "LKR 4,500 - 6,000",
         imageUrl: "shirodhara.jpg",
         benefits: ["Relieves severe migraines and chronic headaches", "Combats insomnia and sleep disorders", "Calms the central nervous system", "Enhances focus and mental clarity"]
       },
@@ -250,7 +178,6 @@ export class AppComponent implements OnInit {
         description: "Gentle and completely safe traditional treatments focusing on children's health, common pediatric ailments, respiratory allergies, digestive strengthening, and natural immune system boosting.",
         category: "Children's Health",
         duration: "30 Minutes Consultation",
-        priceRange: "LKR 1,500 - 2,500",
         imageUrl: "children_health.jpg",
         benefits: ["Treats recurrent coughs, colds, and asthma", "Improves appetite and nutrient absorption", "Boosts cognitive growth and bone strength", "100% safe, non-toxic herbal formulations"]
       },
@@ -260,7 +187,6 @@ export class AppComponent implements OnInit {
         description: "Comprehensive treatment targeting skeletal and joint disorders using Kizhi (herbal poultices) and local oil bastis. Specifically designed for arthritis, sciatica, and cervical spondylosis.",
         category: "Pain Management",
         duration: "60 Minutes",
-        priceRange: "LKR 3,000 - 4,500",
         imageUrl: "joint_pain.jpg",
         benefits: ["Reduces joint inflammation and swelling", "Restores joint mobility and flexibility", "Provides relief from chronic back and neck pain", "Nourishes degenerate bone and cartilages"]
       },
@@ -270,7 +196,6 @@ export class AppComponent implements OnInit {
         description: "Detoxification plans and traditional external herbal pastes that address root causes of chronic skin diseases like eczema, psoriasis, acne, hives, and dry allergic rashes.",
         category: "Chronic Diseases",
         duration: "45 Minutes Consultation",
-        priceRange: "LKR 2,000 - 3,500",
         imageUrl: "skin_care.jpg",
         benefits: ["Purifies blood and eliminates bodily toxins", "Controls itching, scaling, and skin redness", "Addresses root causes instead of temporary patches", "Restores healthy, radiant skin texture"]
       },
@@ -280,7 +205,6 @@ export class AppComponent implements OnInit {
         description: "The ultimate Siddha rejuvenation therapy designed to slow down cellular aging, restore energy reserves, balance the three doshas, and promote overall physical and mental longevity.",
         category: "General Wellness",
         duration: "75 Minutes",
-        priceRange: "LKR 5,000 - 7,500",
         imageUrl: "wellness.jpg",
         benefits: ["Rejuvenates bodily cells and nervous network", "Retards premature aging processes", "Strengthens immune defenses", "Boosts metabolic fire and mental vitality"]
       }
@@ -288,28 +212,4 @@ export class AppComponent implements OnInit {
     this.filteredTreatments = this.treatments;
   }
 
-  loadMockInquiries() {
-    this.inquiries = [
-      {
-        id: "q1",
-        name: "Suresh Navaratnam",
-        email: "suresh.n@example.com",
-        phone: "0773322114",
-        subject: "Opening Hours on Sundays",
-        message: "Hello Dr. Sarmilan, I wanted to know if the hospital is open on Sundays for consultations? I live in Colombo and am visiting Jaffna next weekend.",
-        isRead: false,
-        createdAt: new Date().toISOString()
-      },
-      {
-        id: "q2",
-        name: "Priya Logendran",
-        email: "priya.l@example.com",
-        phone: "0768877665",
-        subject: "Ayurvedic Massage Voucher",
-        message: "Do you offer gift vouchers for a full body massage (Abhyangam)? I would like to purchase one for my mother's birthday.",
-        isRead: true,
-        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
-      }
-    ];
-  }
 }

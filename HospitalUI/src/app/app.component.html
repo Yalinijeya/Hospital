@@ -12,133 +12,26 @@
     </div>
 
     <ul class="nav-links">
-      <li class="nav-item" [class.active]="activeSection === 'home' && !adminViewActive">
+      <li class="nav-item" [class.active]="activeSection === 'home'">
         <a (click)="scrollTo('home')">Home</a>
       </li>
-      <li class="nav-item" [class.active]="activeSection === 'about' && !adminViewActive">
+      <li class="nav-item" [class.active]="activeSection === 'about'">
         <a (click)="scrollTo('about')">About Us</a>
       </li>
-      <li class="nav-item" [class.active]="activeSection === 'treatments' && !adminViewActive">
+      <li class="nav-item" [class.active]="activeSection === 'treatments'">
         <a (click)="scrollTo('treatments')">Treatments</a>
       </li>
-      <li class="nav-item" [class.active]="activeSection === 'contact' && !adminViewActive">
+      <li class="nav-item" [class.active]="activeSection === 'contact'">
         <a (click)="scrollTo('contact')">Location & Contact</a>
-      </li>
-      <li class="nav-item" [class.active]="adminViewActive">
-        <a (click)="toggleAdminView()" class="nav-contact-btn">
-          <i class="fa-solid" [class.fa-user-doctor]="!adminViewActive"
-            [class.fa-right-from-bracket]="adminViewActive"></i>
-          {{ adminViewActive ? 'Exit Portal' : 'Doctor Portal' }}
-        </a>
       </li>
     </ul>
   </div>
 </header>
 
 <!-- ==========================================
-     DOCTOR PORTAL / ADMIN INQUIRIES VIEW
-     ========================================== -->
-<main *ngIf="adminViewActive" style="padding-top: 140px; min-height: 80vh;" class="container">
-  <div class="section-header" style="margin-bottom: 40px;">
-    <span class="section-tag">Dr. T. Sarmilan's Workstation</span>
-    <h2 class="section-title">Inquiry Dashboard</h2>
-    <p class="section-subtitle">Review contact questions and consultation requests submitted by visitors.</p>
-  </div>
-
-  <!-- Password Authentication -->
-  <div *ngIf="!isAdminAuthenticated" class="contact-form-panel" style="max-width: 500px; margin: 0 auto;">
-    <h3 class="form-title" style="text-align: center; color: var(--color-primary);">Admin Login</h3>
-    <p class="form-subtitle" style="text-align: center;">Enter your practitioner passcode to access client inquiries.
-    </p>
-
-    <div class="form-group">
-      <label class="form-label" for="password">Passcode</label>
-      <input type="password" id="password" class="form-input" placeholder="••••••••" [(ngModel)]="adminPassword"
-        (keyup.enter)="loginAdmin()" />
-      <small style="color: var(--color-text-muted); display: block; margin-top: 8px; text-align: center;">Tip: Passcode
-        is <strong>sarmilan123</strong></small>
-    </div>
-
-    <div *ngIf="adminError" style="color: #d90429; font-size: 0.9rem; text-align: center; margin-bottom: 20px;">
-      <i class="fa-solid fa-triangle-exclamation"></i> {{ adminError }}
-    </div>
-
-    <button class="form-submit-btn" (click)="loginAdmin()">Unlock Workspace</button>
-  </div>
-
-  <!-- Authenticated Inquiries List -->
-  <div *ngIf="isAdminAuthenticated" style="max-width: 900px; margin: 0 auto 80px auto;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-      <h3 style="font-family: var(--font-sans); color: var(--color-primary); font-weight: 700; font-size: 1.3rem;">
-        Received Inquiries ({{ inquiries.length }})
-      </h3>
-      <div style="display: flex; gap: 12px;">
-        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" (click)="fetchInquiries()">
-          <i class="fa-solid fa-arrows-rotate"></i> Refresh
-        </button>
-        <button class="btn btn-primary"
-          style="padding: 8px 16px; font-size: 0.85rem; background-color: var(--color-primary); color: var(--color-accent);"
-          (click)="logoutAdmin()">
-          <i class="fa-solid fa-lock"></i> Lock
-        </button>
-      </div>
-    </div>
-
-    <div *ngIf="isLoadingInquiries" style="text-align: center; padding: 40px;">
-      <i class="fa-solid fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--color-accent);"></i>
-      <p style="margin-top: 16px; color: var(--color-text-muted);">Loading inquiries database...</p>
-    </div>
-
-    <div *ngIf="!isLoadingInquiries && inquiries.length === 0"
-      style="text-align: center; padding: 60px; background-color: var(--color-white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
-      <i class="fa-regular fa-envelope-open"
-        style="font-size: 3.5rem; color: var(--color-accent); margin-bottom: 16px;"></i>
-      <h4 style="color: var(--color-primary);">No inquiries yet</h4>
-      <p style="color: var(--color-text-muted);">When clients submit the contact form on your website, their inquiries
-        will appear here.</p>
-    </div>
-
-    <div *ngIf="!isLoadingInquiries && inquiries.length > 0">
-      <div *ngFor="let inq of inquiries" class="admin-inquiry-card" [class.unread]="!inq.isRead">
-        <div class="admin-inquiry-header">
-          <div>
-            <span class="admin-inquiry-name">{{ inq.name }}</span>
-            <span style="color: var(--color-text-muted); margin: 0 8px;">•</span>
-            <span style="color: var(--color-text-muted); font-size: 0.9rem;">
-              <i class="fa-solid fa-phone" style="font-size: 0.8rem;"></i> {{ inq.phone || 'No Phone' }}
-            </span>
-            <span style="color: var(--color-text-muted); margin: 0 8px;" *ngIf="inq.email">•</span>
-            <span style="color: var(--color-text-muted); font-size: 0.9rem;" *ngIf="inq.email">
-              <i class="fa-solid fa-envelope" style="font-size: 0.8rem;"></i> {{ inq.email }}
-            </span>
-          </div>
-          <span class="admin-inquiry-meta">{{ inq.createdAt | date:'medium' }}</span>
-        </div>
-
-        <div class="admin-inquiry-subject">Subject: {{ inq.subject }}</div>
-        <div class="admin-inquiry-message">{{ inq.message }}</div>
-
-        <div *ngIf="!inq.isRead" style="display: flex; justify-content: flex-end;">
-          <button class="btn btn-secondary"
-            style="padding: 6px 14px; font-size: 0.8rem; border-radius: var(--radius-sm);"
-            (click)="markInquiryAsRead(inq.id)">
-            <i class="fa-solid fa-check"></i> Mark as Read
-          </button>
-        </div>
-        <div *ngIf="inq.isRead"
-          style="display: flex; justify-content: flex-end; color: var(--color-success); font-size: 0.85rem; font-weight: 700;">
-          <i class="fa-solid fa-circle-check"></i> Read & Reviewed
-        </div>
-      </div>
-    </div>
-  </div>
-</main>
-
-
-<!-- ==========================================
      MAIN BROCHURE / ADVERTISEMENT WEBSITE
      ========================================== -->
-<div *ngIf="!adminViewActive">
+<div>
 
   <!-- HERO ADVERTISEMENT BANNER -->
   <section id="home" class="hero">
@@ -364,17 +257,6 @@
           <div class="treatment-body">
             <h3 class="treatment-card-title">{{ tr.name }}</h3>
             <p class="treatment-card-desc">{{ tr.description }}</p>
-
-            <div class="treatment-meta">
-              <div class="treatment-duration">
-                <i class="fa-regular fa-clock"></i>
-                <span>{{ tr.duration }}</span>
-              </div>
-              <div class="treatment-cost">
-                <i class="fa-solid fa-tags"></i>
-                <span>{{ tr.priceRange }}</span>
-              </div>
-            </div>
           </div>
 
           <button class="treatment-card-btn" (click)="openTreatmentDetails(tr)">
@@ -562,29 +444,7 @@
         <li *ngFor="let benefit of selectedTreatment.benefits">{{ benefit }}</li>
       </ul>
 
-      <h4 class="modal-section-title">Session Details</h4>
-      <div class="modal-meta-grid">
-        <div class="modal-meta-item">
-          <i class="fa-regular fa-clock"></i>
-          <div class="modal-meta-text">
-            <h5>Session Duration</h5>
-            <p>{{ selectedTreatment.duration }}</p>
-          </div>
-        </div>
-
-        <div class="modal-meta-item">
-          <i class="fa-solid fa-tags"></i>
-          <div class="modal-meta-text">
-            <h5>Price Range (Approx.)</h5>
-            <p>{{ selectedTreatment.priceRange }}</p>
-          </div>
-        </div>
-      </div>
-
       <div style="margin-top: 30px; text-align: center;">
-        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 12px;">
-          * Rates may vary slightly based on customized medicated oils selected by the physician.
-        </p>
         <button class="btn btn-primary" (click)="closeTreatmentDetails(); scrollTo('contact')" style="width: 100%;">
           <i class="fa-solid fa-phone"></i> Inquire About This Treatment
         </button>
@@ -670,7 +530,6 @@
       <a (click)="scrollTo('home')">Home</a>
       <a (click)="scrollTo('about')">About Us</a>
       <a (click)="scrollTo('treatments')">Treatments</a>
-      <a (click)="toggleAdminView()">{{ adminViewActive ? 'Exit Portal' : 'Doctor Access' }}</a>
     </div>
   </div>
 </footer>

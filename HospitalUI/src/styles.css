@@ -1328,53 +1328,6 @@ textarea.form-input {
   font-size: 0.95rem;
 }
 
-/* --- Admin Inquiries View --- */
-.admin-inquiry-card {
-  background-color: var(--color-white);
-  border-radius: var(--radius-sm);
-  padding: 24px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-sm);
-  border-left: 4px solid var(--color-accent);
-  transition: var(--transition-fast);
-}
-
-.admin-inquiry-card.unread {
-  border-left-color: var(--color-primary);
-  background-color: rgba(17, 56, 38, 0.02);
-}
-
-.admin-inquiry-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.admin-inquiry-name {
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.admin-inquiry-meta {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-}
-
-.admin-inquiry-subject {
-  font-weight: 700;
-  font-size: 1rem;
-  margin-bottom: 8px;
-}
-
-.admin-inquiry-message {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-  white-space: pre-line;
-  margin-bottom: 16px;
-}
-
 /* --- Footer --- */
 .footer {
   background-color: var(--color-primary-dark);
