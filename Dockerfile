@@ -12,6 +12,9 @@ COPY HospitalAPI/ ./HospitalAPI/
 WORKDIR /app/HospitalUI
 RUN npm install
 
+# Angular 12's webpack needs the legacy OpenSSL provider on Node 17+
+ENV NODE_OPTIONS=--openssl-legacy-provider
+
 # Build the Angular application for production.
 # The built files will output to ../HospitalAPI/wwwroot automatically via angular.json configurations.
 RUN npm run build
