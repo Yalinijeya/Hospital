@@ -246,8 +246,11 @@
       <div *ngIf="!isLoadingTreatments" class="treatments-grid">
         <div *ngFor="let tr of filteredTreatments" class="treatment-card">
           <div class="treatment-image-placeholder">
+            <img *ngIf="tr.imageUrl" class="treatment-img" [src]="'assets/images/' + tr.imageUrl"
+              [alt]="tr.name + ' – Sellappa Siddha Ayurvedic Hospital, Jaffna'" loading="lazy" width="960" height="640"
+              [style.object-position]="tr.imageUrl === 'shirodhara.jpg' ? 'center 75%' : 'center'">
             <span class="treatment-category-badge">{{ tr.category }}</span>
-            <i class="fa-solid" [class.fa-spa]="tr.id === 'abhyangam'"
+            <i *ngIf="!tr.imageUrl" class="fa-solid" [class.fa-spa]="tr.id === 'abhyangam'"
               [class.fa-droplet-degrip]="tr.id === 'shirodhara'" [class.fa-child]="tr.id === 'balachikitsa'"
               [class.fa-hand-holding-medical]="tr.id === 'vatha-arthritis'"
               [class.fa-seedling]="tr.id === 'skin-allergy'" [class.fa-yin-yang]="tr.id === 'kayakalpa'">
@@ -425,7 +428,9 @@
       <button class="modal-close-btn" (click)="closeTreatmentDetails()">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <i class="fa-solid" [class.fa-spa]="selectedTreatment.id === 'abhyangam'"
+      <img *ngIf="selectedTreatment.imageUrl" class="modal-header-img"
+        [src]="'assets/images/' + selectedTreatment.imageUrl" [alt]="selectedTreatment.name">
+      <i *ngIf="!selectedTreatment.imageUrl" class="fa-solid" [class.fa-spa]="selectedTreatment.id === 'abhyangam'"
         [class.fa-droplet-degrip]="selectedTreatment.id === 'shirodhara'"
         [class.fa-child]="selectedTreatment.id === 'balachikitsa'"
         [class.fa-hand-holding-medical]="selectedTreatment.id === 'vatha-arthritis'"
@@ -531,6 +536,22 @@
       <a (click)="scrollTo('about')">About Us</a>
       <a (click)="scrollTo('treatments')">Treatments</a>
     </div>
+  </div>
+  <div class="container footer-credits">
+    <details>
+      <summary>Photo credits</summary>
+      <p>
+        Photos from Wikimedia Commons:
+        <a href="https://commons.wikimedia.org/wiki/File:Massage-hand-1.jpg" target="_blank" rel="noopener">Hand massage</a> &amp;
+        <a href="https://commons.wikimedia.org/wiki/File:Massage-foot.jpg" target="_blank" rel="noopener">foot massage</a> by Lubyanka (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Ayurweda_kopfmassage.JPG" target="_blank" rel="noopener">Ayurvedic head massage</a> by Ch-info.ch (<a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Sesame_oil_photo.jpg" target="_blank" rel="noopener">Sesame oil</a> by Dr. Satish Upalkar (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Turmeric_Root_and_Turmeric_Powder.jpg" target="_blank" rel="noopener">Turmeric</a> by formulatehealth (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Ayurvedic_herbs_02.jpg" target="_blank" rel="noopener">Ayurvedic herbs</a> by Vis M (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Neem_leaves_Neem_Leaves.jpg" target="_blank" rel="noopener">Neem leaves</a> by Thendral Muthusami (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>).
+        Images resized.
+      </p>
+    </details>
   </div>
 </footer>
 
