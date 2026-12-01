@@ -305,7 +305,10 @@ section {
 
 /* --- Hero Section --- */
 .hero {
-  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  background:
+    linear-gradient(135deg, rgba(10, 38, 25, 0.93) 0%, rgba(27, 77, 54, 0.86) 100%),
+    url('assets/images/hero-neem.jpg') center / cover no-repeat,
+    var(--color-primary-dark);
   color: var(--color-white);
   padding: 180px 24px 120px 24px;
   position: relative;
@@ -788,6 +791,35 @@ section {
   align-items: center;
   position: relative;
   overflow: hidden;
+}
+
+.treatment-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.treatment-card:hover .treatment-img {
+  transform: scale(1.05);
+}
+
+.treatment-category-badge {
+  z-index: 1;
+}
+
+.modal-header-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-close-btn {
+  z-index: 2;
 }
 
 .treatment-image-placeholder i {
@@ -1422,6 +1454,29 @@ textarea.form-input {
 .footer-bottom-links {
   display: flex;
   gap: 24px;
+}
+
+.footer-credits {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-credits summary {
+  cursor: pointer;
+}
+
+.footer-credits p {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.footer-credits a {
+  text-decoration: underline;
+}
+
+.modal-header-visual .modal-close-btn {
+  background-color: rgba(0, 0, 0, 0.45);
 }
 
 .footer-bottom-links a:hover {
