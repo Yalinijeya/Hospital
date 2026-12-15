@@ -1,0 +1,119 @@
+<div class="container">
+  <div class="section-header">
+    <span class="section-tag">Online Appointment</span>
+    <h2 class="section-title">Book Your Visit</h2>
+    <p class="section-subtitle">
+      Choose a day, pay the LKR {{ availability?.fee || 300 }} booking fee by bank transfer and upload the slip.
+      You get a queue number for that day. Clinic hours: 4:00 PM – 6:00 PM, closed on Fridays.
+    </p>
+  </div>
+
+  <div class="booking-panel">
+
+    <!-- Loading -->
+    <div *ngIf="loadState === 'loading' && !result" class="booking-state">
+      <i class="fa-solid fa-circle-notch fa-spin"></i>
+      <p>Loading available dates…</p>
+    </div>
+
+    <!-- Not available (not configured / offline) -->
+    <div *ngIf="loadState === 'unavailable' && !result" class="booking-state">
+      <i class="fa-solid fa-phone"></i>
+      <p>Online booking is not available right now. Please call
+        <a [href]="'tel:' + hospitalPhone"><strong>{{ hospitalPhone }}</strong></a> to book your visit.</p>
+      <button type="button" class="btn btn-secondary" (click)="loadAvailability()">Try again</button>
+    </div>
+
+    <!-- Success -->
+    <div *ngIf="result" class="booking-success">
+      <div class="booking-token">
+        <span>Queue No.</span>
+        <strong>{{ result.token }}</strong>
+      </div>
+      <h3>Booking received</h3>
+      <p class="booking-success-date">{{ result.date | date:'EEEE, d MMMM y' }} · 4:00 PM – 6:00 PM</p>
+      <p>Reference: <strong>{{ result.reference }}</strong></p>
+      <p class="booking-note">
+        <i class="fa-solid fa-hourglass-half"></i>
+        We will check your payment slip and confirm. If there is a problem we will call you.
+        Please take a screenshot of this page and bring it with you.
+      </p>
+      <button type="button" class="btn btn-secondary" (click)="startNewBooking()">Make another booking</button>
+    </div>
+
+    <!-- Booking form -->
+    <form *ngIf="loadState === 'ready' && availability && !result" (ngSubmit)="submit()">
+
+      <!-- Step 1: date -->
+      <div class="booking-step">
+        <h3 class="booking-step-title"><span>1</span> Choose a date</h3>
+        <p *ngIf="availability.days.length === 0" class="booking-hint">No dates are open for booking right now.</p>
+        <div class="booking-dates">
+          <button type="button" *ngFor="let day of availability.days" class="booking-date"
+            [class.selected]="day.date === selectedDate" [disabled]="day.remaining === 0" (click)="selectDate(day)">
+            <span class="booking-date-day">{{ day.date | date:'EEE' }}</span>
+            <span class="booking-date-num">{{ day.date | date:'d MMM' }}</span>
+            <span class="booking-date-left">{{ day.remaining === 0 ? 'Full' : day.remaining + ' left' }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: patient details -->
+      <div class="booking-step">
+        <h3 class="booking-step-title"><span>2</span> Patient details</h3>
+        <div class="booking-grid">
+          <div class="form-group">
+            <label class="form-label" for="bk-name">Patient name *</label>
+            <input id="bk-name" name="name" class="form-input" [(ngModel)]="name" required maxlength="100"
+              autocomplete="name" placeholder="e.g. Sivakumar Ratnam" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-phone">Phone number *</label>
+            <input id="bk-phone" name="phone" type="tel" class="form-input" [(ngModel)]="phone" required
+              autocomplete="tel" placeholder="e.g. 0771234567" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-age">Age</label>
+            <input id="bk-age" name="age" type="number" min="0" max="120" class="form-input" [(ngModel)]="age"
+              placeholder="Optional" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bk-reason">Reason for visit</label>
+            <input id="bk-reason" name="reason" class="form-input" [(ngModel)]="reason" maxlength="500"
+              placeholder="Optional, e.g. knee pain" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: payment -->
+      <div class="booking-step">
+        <h3 class="booking-step-title"><span>3</span> Pay LKR {{ availability.fee }} and upload the slip</h3>
+        <div class="booking-bank">
+          <div><span>Amount</span><strong>LKR {{ availability.fee }}.00</strong></div>
+          <div><span>Bank</span><strong>{{ availability.bank.bankName }}</strong></div>
+          <div *ngIf="availability.bank.branch"><span>Branch</span><strong>{{ availability.bank.branch }}</strong></div>
+          <div><span>Account name</span><strong>{{ availability.bank.accountName }}</strong></div>
+          <div><span>Account number</span><strong class="booking-account">{{ availability.bank.accountNumber }}</strong></div>
+          <p>Please write your phone number as the reference / remark when you pay. The booking fee is not refundable.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bk-slip">Payment slip (photo, screenshot or PDF) *</label>
+          <input id="bk-slip" name="slip" type="file" class="form-input" accept="image/*,application/pdf"
+            (change)="onSlipChosen($event)" />
+          <img *ngIf="slipPreviewUrl" [src]="slipPreviewUrl" alt="Payment slip preview" class="booking-slip-preview" />
+        </div>
+      </div>
+
+      <p *ngIf="errorMessage" class="booking-error" role="alert">
+        <i class="fa-solid fa-circle-exclamation"></i> {{ errorMessage }}
+      </p>
+
+      <button type="submit" class="form-submit-btn" [disabled]="!canSubmit">
+        <i class="fa-solid fa-circle-notch fa-spin" *ngIf="isSubmitting"></i>
+        <i class="fa-solid fa-calendar-check" *ngIf="!isSubmitting"></i>
+        {{ isSubmitting ? 'Sending booking…' : (selectedDate ? 'Book for ' + (selectedDate | date:'EEE, d MMM') : 'Choose a date first') }}
+      </button>
+    </form>
+  </div>
+</div>

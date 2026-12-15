@@ -4,7 +4,9 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:5053/api'
+  apiUrl: 'http://localhost:5053/api',
+  // Booking runs on Cloudflare Pages Functions; test locally with `npx wrangler pages dev` (see BOOKING-SETUP.md)
+  bookingApiUrl: '/api'
 };
 
 /*
