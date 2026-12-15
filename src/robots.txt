@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin
+Disallow: /downloads/
 
 Sitemap: https://sellappasiddhaayurvedichospital.org.lk/sitemap.xml

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "lk.org.sellappasiddhaayurvedichospital.admin",
+      "sha256_cert_fingerprints": [
+        "03:0B:31:E6:05:C2:4F:68:90:45:66:21:F6:CA:24:9D:B8:89:AE:6B:97:EF:5E:09:B2:9A:CE:46:54:B4:AB:C2"
+      ]
+    }
+  }
+]

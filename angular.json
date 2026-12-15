@@ -27,6 +27,17 @@
               "src/robots.txt",
               "src/sitemap.xml",
               "src/admin.html",
+              {
+                "glob": "assetlinks.json",
+                "input": "src/.well-known",
+                "output": ".well-known"
+              },
+              {
+                "glob": "*.apk",
+                "input": "src/downloads",
+                "output": "downloads"
+              },
+              "src/_headers",
               "src/assets"
             ],
             "styles": [
