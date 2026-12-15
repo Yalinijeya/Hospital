@@ -40,6 +40,11 @@
     .msg.error { background: var(--bad-bg); color: var(--bad); }
     .msg.notice { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
     .msg.notice a { color: var(--ok); }
+    .header-links { display: flex; align-items: center; gap: 14px; }
+    .header-links a { color: var(--gold); font-weight: 600; text-decoration: none; font-size: .9rem; }
+    .get-app-note { margin-top: 16px; font-size: .88rem; color: var(--muted); text-align: center; }
+    .get-app-note a { color: var(--green); font-weight: 700; }
+    .msg.notice a.wa { margin-top: 10px; background: #1fa855; color: #fff; font-size: 1.05rem; }
     a.wa { display: inline-flex; align-items: center; border-radius: 8px; border: 1.5px solid #1fa855; color: #1fa855; padding: 8px 14px; font-weight: 600; text-decoration: none; }
     .list { display: grid; gap: 12px; }
     .booking { display: grid; grid-template-columns: 64px 1fr; gap: 14px; background: #fff; border-radius: 14px; padding: 16px; border: 1px solid var(--line); }
@@ -67,7 +72,10 @@
 <body>
   <header>
     <h1>Sellappa Siddha <span>· Bookings</span></h1>
-    <button class="link" id="logout" hidden>Log out</button>
+    <div class="header-links">
+      <a class="get-app" href="/downloads/sellappa-admin.apk" download hidden>📱 Android app</a>
+      <button class="link" id="logout" hidden>Log out</button>
+    </div>
   </header>
 
   <main>
@@ -76,6 +84,10 @@
       <input type="password" id="password" placeholder="Admin password" autocomplete="current-password" required>
       <div class="msg error" id="login-error" hidden></div>
       <button class="primary" type="submit">Log in</button>
+      <p class="get-app-note get-app" hidden>
+        Using an Android phone? <a href="/downloads/sellappa-admin.apk" download>Download the Sellappa Admin app</a>
+        (Android 7.0 or newer).
+      </p>
     </form>
 
     <section id="app" hidden>
@@ -113,6 +125,14 @@
       let viewerUrl = '';
 
       try { password = sessionStorage.getItem('adminPw') || ''; } catch (e) { /* storage blocked */ }
+
+      // Opened from the Sellappa Admin Android app (launch URL /admin?app=1)?
+      let inApp = new URLSearchParams(location.search).get('app') === '1';
+      try {
+        if (inApp) sessionStorage.setItem('inApp', '1');
+        inApp = inApp || sessionStorage.getItem('inApp') === '1';
+      } catch (e) { /* storage blocked */ }
+      document.querySelectorAll('.get-app').forEach((el) => { el.hidden = inApp; });
 
       function lankaToday() {
         return new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
@@ -245,8 +265,9 @@
 
         // Open the WhatsApp tab right away, while the click still counts as a user action,
         // so the browser doesn't block it as a pop-up. It is pointed at WhatsApp once saving succeeds.
+        // Inside the Android app a big "Send on WhatsApp" button is shown instead (tapping it opens the WhatsApp app).
         let waWindow = null;
-        if (status === 'confirmed' && b) {
+        if (status === 'confirmed' && b && !inApp) {
           waWindow = window.open('', '_blank');
           if (waWindow) waWindow.document.write('<p style="font-family:sans-serif;padding:20px">Opening WhatsApp…</p>');
         }
@@ -261,8 +282,10 @@
             if (waWindow) waWindow.location.href = url;
             showNotice('✓ Confirmed ' + esc(b.patient_name) + ' (No. ' + esc(b.token) + '). ' +
               (waWindow ? 'WhatsApp is open – tap <b>Send</b>. ' : '') +
-              '<a href="' + esc(url) + '" target="_blank" rel="noopener">' +
-              (waWindow ? 'Open WhatsApp again' : 'Tap here to send the WhatsApp confirmation') + '</a>');
+              (inApp
+                ? '<br><a class="wa" href="' + esc(url) + '">Send confirmation on WhatsApp</a>'
+                : '<a href="' + esc(url) + '" target="_blank" rel="noopener">' +
+                  (waWindow ? 'Open WhatsApp again' : 'Tap here to send the WhatsApp confirmation') + '</a>'));
           }
           closeViewer();
           load();

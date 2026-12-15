@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon for Android 7 and older: green circle with the gold leaf. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#113826"
+        android:pathData="M54,4 A50,50 0 1,1 53.99,4 Z" />
+    <path android:fillColor="#D4AF37"
+        android:pathData="M36,72 C36,48 50,36 74,34 C74,58 62,72 36,72 Z" />
+    <path android:strokeColor="#113826" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M38,70 L66,42" />
+</vector>

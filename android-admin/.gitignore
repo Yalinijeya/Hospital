@@ -1,0 +1,9 @@
+# Signing key and its password - never commit. BACK THESE UP somewhere safe.
+release.jks
+keystore.properties
+# Machine-specific / build output
+local.properties
+.gradle/
+build/
+app/build/
+*.apk
