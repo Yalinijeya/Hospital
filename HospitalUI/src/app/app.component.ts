@@ -50,7 +50,7 @@ export class AppComponent implements OnInit {
     this.isNavbarScrolled = scrollPosition > 50;
 
     // Detect active section for navbar indicators
-    const sections = ['home', 'about', 'treatments', 'contact'];
+    const sections = ['home', 'about', 'treatments', 'booking', 'contact'];
     for (const section of sections) {
       const el = document.getElementById(section);
       if (el) {

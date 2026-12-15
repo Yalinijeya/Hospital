@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bookings Admin | Sellappa Siddha Ayurvedic Hospital</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    :root {
+      --green: #113826; --green-dark: #092418; --gold: #d4af37; --sand: #f5f2eb; --cream: #fbfbf9;
+      --text: #1f2421; --muted: #5e6661; --line: rgba(17, 56, 38, 0.12);
+      --ok: #2a7d4f; --ok-bg: #e5f4ea; --wait: #8a6100; --wait-bg: #fdf3d7; --bad: #a4161a; --bad-bg: #fdecee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--sand); color: var(--text); line-height: 1.5; }
+    header { background: var(--green); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    header h1 { font-size: 1.05rem; font-weight: 700; }
+    header h1 span { color: var(--gold); }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+    button, input { font: inherit; }
+    button { cursor: pointer; border-radius: 8px; border: 1.5px solid var(--green); background: #fff; color: var(--green); padding: 8px 14px; font-weight: 600; }
+    button.primary { background: var(--green); color: var(--gold); }
+    button.ok { border-color: var(--ok); color: var(--ok); }
+    button.bad { border-color: var(--bad); color: var(--bad); }
+    button.link { border: none; background: none; color: #fff; text-decoration: underline; padding: 4px; }
+    button:disabled { opacity: .5; cursor: wait; }
+    input[type=password], input[type=date] { padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; }
+    .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 4px 10px rgba(17,56,38,.06); }
+    #login { max-width: 380px; margin: 60px auto; }
+    #login h2 { margin-bottom: 14px; color: var(--green); }
+    #login input { width: 100%; margin-bottom: 12px; }
+    #login button { width: 100%; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .toolbar .spacer { flex: 1; }
+    .summary { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .pill { background: #fff; border-radius: 999px; padding: 6px 14px; font-size: .9rem; border: 1px solid var(--line); }
+    .pill b { color: var(--green); }
+    .msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; }
+    .msg.error { background: var(--bad-bg); color: var(--bad); }
+    .msg.notice { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+    .msg.notice a { color: var(--ok); }
+    a.wa { display: inline-flex; align-items: center; border-radius: 8px; border: 1.5px solid #1fa855; color: #1fa855; padding: 8px 14px; font-weight: 600; text-decoration: none; }
+    .list { display: grid; gap: 12px; }
+    .booking { display: grid; grid-template-columns: 64px 1fr; gap: 14px; background: #fff; border-radius: 14px; padding: 16px; border: 1px solid var(--line); }
+    .booking.inactive { opacity: .6; }
+    .token { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 1.5rem; line-height: 1; }
+    .token small { font-size: .6rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 2px; }
+    .booking h3 { font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .meta { color: var(--muted); font-size: .88rem; margin: 4px 0 10px; }
+    .meta a { color: var(--green); font-weight: 600; }
+    .status { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; border-radius: 999px; padding: 2px 10px; }
+    .status.pending { background: var(--wait-bg); color: var(--wait); }
+    .status.confirmed { background: var(--ok-bg); color: var(--ok); }
+    .status.rejected, .status.cancelled { background: var(--bad-bg); color: var(--bad); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+    #viewer { position: fixed; inset: 0; background: rgba(9,36,24,.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+    #viewer.open { display: flex; }
+    #viewer .box { background: #fff; border-radius: 14px; max-width: 720px; width: 100%; max-height: 92vh; overflow: auto; padding: 16px; }
+    #viewer .box header { background: none; color: var(--text); padding: 0 0 12px; }
+    #viewer img { width: 100%; height: auto; border-radius: 8px; }
+    #viewer .actions { margin-top: 14px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sellappa Siddha <span>· Bookings</span></h1>
+    <button class="link" id="logout" hidden>Log out</button>
+  </header>
+
+  <main>
+    <form id="login" class="card">
+      <h2>Staff login</h2>
+      <input type="password" id="password" placeholder="Admin password" autocomplete="current-password" required>
+      <div class="msg error" id="login-error" hidden></div>
+      <button class="primary" type="submit">Log in</button>
+    </form>
+
+    <section id="app" hidden>
+      <div class="toolbar">
+        <button id="prev" title="Previous day">‹</button>
+        <input type="date" id="date">
+        <button id="next" title="Next day">›</button>
+        <button id="today">Today</button>
+        <span class="spacer"></span>
+        <button id="pending" class="primary">Slips to check</button>
+      </div>
+      <div class="msg notice" id="notice" hidden></div>
+      <div class="summary" id="summary"></div>
+      <div class="msg error" id="error" hidden></div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+
+  <div id="viewer" role="dialog" aria-modal="true">
+    <div class="box">
+      <header><strong id="viewer-title">Payment slip</strong><button id="viewer-close">Close</button></header>
+      <div id="viewer-body"></div>
+      <div class="actions" id="viewer-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const API = '/api/admin';
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      let password = '';
+      let mode = 'date';           // 'date' | 'pending'
+      let bookings = [];
+      let viewerUrl = '';
+
+      try { password = sessionStorage.getItem('adminPw') || ''; } catch (e) { /* storage blocked */ }
+
+      function lankaToday() {
+        return new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+      }
+      function shiftDate(d, n) {
+        const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10);
+      }
+      function prettyDate(d) {
+        return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      // ---- WhatsApp confirmation (opens WhatsApp with a ready message; staff tap Send) ----
+      function confirmationMessage(b) {
+        const longDate = new Date(b.visit_date + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+        const shortDate = new Date(b.visit_date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+        return [
+          '*Sellappa Siddha Ayurvedic Hospital*',
+          '',
+          'Dear ' + b.patient_name + ', your appointment is *CONFIRMED* ✅',
+          'Date: ' + longDate,
+          'Queue No: *' + b.token + '*',
+          'Time: 4:00 PM – 6:00 PM',
+          'Place: Kanthaswamy Kovilady, Inuvil, Jaffna',
+          '',
+          'வணக்கம் ' + b.patient_name + ', உங்கள் முன்பதிவு உறுதிப்படுத்தப்பட்டது ✅',
+          'திகதி: ' + shortDate,
+          'வரிசை இலக்கம்: *' + b.token + '*',
+          'நேரம்: மாலை 4:00 – 6:00',
+          '',
+          'Ref: ' + String(b.id).slice(0, 8).toUpperCase() + ' · Tel: 0770423696',
+        ].join('\n');
+      }
+
+      function whatsappUrl(b, text) {
+        return 'https://wa.me/94' + String(b.phone).slice(1) + (text ? '?text=' + encodeURIComponent(text) : '');
+      }
+
+      function showNotice(html) {
+        $('notice').hidden = !html; $('notice').innerHTML = html || '';
+      }
+
+      async function api(path, options) {
+        const res = await fetch(API + path, Object.assign({}, options, {
+          headers: Object.assign({ authorization: 'Bearer ' + password }, (options && options.headers) || {}),
+        }));
+        if (res.status === 401) { showLogin('Wrong password.'); throw new Error('unauthorised'); }
+        return res;
+      }
+
+      async function apiJson(path, options) {
+        const res = await api(path, options);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Request failed (' + res.status + ')');
+        return data;
+      }
+
+      function showLogin(message) {
+        password = '';
+        try { sessionStorage.removeItem('adminPw'); } catch (e) {}
+        $('app').hidden = true; $('logout').hidden = true; $('login').hidden = false;
+        $('login-error').hidden = !message; $('login-error').textContent = message || '';
+      }
+
+      function showError(message) {
+        $('error').hidden = !message; $('error').textContent = message || '';
+      }
+
+      async function load() {
+        showError('');
+        $('list').innerHTML = '<div class="empty">Loading…</div>';
+        try {
+          const data = mode === 'pending'
+            ? await apiJson('/bookings?pending=1')
+            : await apiJson('/bookings?date=' + encodeURIComponent($('date').value));
+          bookings = data.bookings || [];
+          render(data.dailyLimit);
+        } catch (e) {
+          if (e.message !== 'unauthorised') { showError(e.message); $('list').innerHTML = ''; }
+        }
+      }
+
+      function render(dailyLimit) {
+        const active = bookings.filter((b) => b.status === 'pending' || b.status === 'confirmed');
+        const count = (s) => bookings.filter((b) => b.status === s).length;
+        $('summary').innerHTML = mode === 'pending'
+          ? '<span class="pill"><b>' + bookings.length + '</b> slips waiting to be checked</span>'
+          : '<span class="pill">' + esc(prettyDate($('date').value)) + '</span>' +
+            '<span class="pill">Booked <b>' + active.length + ' / ' + dailyLimit + '</b></span>' +
+            '<span class="pill">Confirmed <b>' + count('confirmed') + '</b></span>' +
+            '<span class="pill">To check <b>' + count('pending') + '</b></span>';
+
+        if (!bookings.length) {
+          $('list').innerHTML = '<div class="empty">' + (mode === 'pending' ? 'No slips waiting. All done.' : 'No bookings for this day.') + '</div>';
+          return;
+        }
+        // Two patients booking at the very same moment could get the same number; flag it for staff.
+        const seen = {};
+        active.forEach((b) => { const k = b.visit_date + '#' + b.token; seen[k] = (seen[k] || 0) + 1; });
+        $('list').innerHTML = bookings.map((b) => {
+          const inactive = b.status === 'rejected' || b.status === 'cancelled';
+          const duplicate = !inactive && seen[b.visit_date + '#' + b.token] > 1;
+          return '<div class="booking' + (inactive ? ' inactive' : '') + '">' +
+            '<div class="token"><small>NO.</small>' + esc(b.token) + '</div>' +
+            '<div>' +
+              '<h3>' + esc(b.patient_name) + ' <span class="status ' + esc(b.status) + '">' + esc(b.status) + '</span>' +
+                (duplicate ? ' <span class="status rejected">same number as another patient – please call</span>' : '') + '</h3>' +
+              '<div class="meta">' +
+                (mode === 'pending' ? '<b>' + esc(prettyDate(b.visit_date)) + '</b> · ' : '') +
+                '<a href="tel:' + esc(b.phone) + '">' + esc(b.phone) + '</a> · ' +
+                '<a href="' + esc(whatsappUrl(b)) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+                (b.age != null ? ' · Age ' + esc(b.age) : '') +
+                (b.reason ? ' · ' + esc(b.reason) : '') +
+                ' · Ref ' + esc(String(b.id).slice(0, 8).toUpperCase()) +
+              '</div>' +
+              '<div class="actions">' +
+                '<button data-act="slip" data-id="' + esc(b.id) + '">View slip</button>' +
+                (b.status !== 'confirmed' ? '<button class="ok" data-act="confirmed" data-id="' + esc(b.id) + '">Confirm + WhatsApp</button>' : '') +
+                (b.status === 'confirmed' ? '<a class="wa" href="' + esc(whatsappUrl(b, confirmationMessage(b))) + '" target="_blank" rel="noopener">Resend WhatsApp</a>' : '') +
+                (b.status !== 'rejected' ? '<button class="bad" data-act="rejected" data-id="' + esc(b.id) + '">Reject</button>' : '') +
+                (inactive ? '<button data-act="pending" data-id="' + esc(b.id) + '">Restore</button>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      async function setStatus(id, status) {
+        const b = bookings.find((x) => x.id === id);
+        if (status === 'rejected' && !confirm('Reject the booking for ' + (b ? b.patient_name : 'this patient') + '? Their queue number will be freed.')) return;
+
+        // Open the WhatsApp tab right away, while the click still counts as a user action,
+        // so the browser doesn't block it as a pop-up. It is pointed at WhatsApp once saving succeeds.
+        let waWindow = null;
+        if (status === 'confirmed' && b) {
+          waWindow = window.open('', '_blank');
+          if (waWindow) waWindow.document.write('<p style="font-family:sans-serif;padding:20px">Opening WhatsApp…</p>');
+        }
+        showNotice('');
+        try {
+          await apiJson('/status/' + encodeURIComponent(id), {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ status: status, date: b ? b.visit_date : '' }),
+          });
+          if (status === 'confirmed' && b) {
+            const url = whatsappUrl(b, confirmationMessage(b));
+            if (waWindow) waWindow.location.href = url;
+            showNotice('✓ Confirmed ' + esc(b.patient_name) + ' (No. ' + esc(b.token) + '). ' +
+              (waWindow ? 'WhatsApp is open – tap <b>Send</b>. ' : '') +
+              '<a href="' + esc(url) + '" target="_blank" rel="noopener">' +
+              (waWindow ? 'Open WhatsApp again' : 'Tap here to send the WhatsApp confirmation') + '</a>');
+          }
+          closeViewer();
+          load();
+        } catch (e) {
+          if (waWindow) waWindow.close();
+          if (e.message !== 'unauthorised') alert(e.message);
+        }
+      }
+
+      async function openSlip(id) {
+        const b = bookings.find((x) => x.id === id);
+        $('viewer-title').textContent = 'Slip · ' + (b ? b.patient_name + ' · No. ' + b.token : '');
+        $('viewer-body').innerHTML = '<div class="empty">Loading slip…</div>';
+        $('viewer-actions').innerHTML = '';
+        $('viewer').classList.add('open');
+        try {
+          const res = await api('/slip/' + encodeURIComponent(id));
+          if (!res.ok) throw new Error('Could not load the slip.');
+          const blob = await res.blob();
+          if (viewerUrl) URL.revokeObjectURL(viewerUrl);
+          viewerUrl = URL.createObjectURL(blob);
+          $('viewer-body').innerHTML = blob.type === 'application/pdf'
+            ? '<p class="empty"><a href="' + viewerUrl + '" target="_blank" rel="noopener">Open PDF slip</a></p>'
+            : '<img alt="Payment slip" src="' + viewerUrl + '">';
+          if (b && b.status !== 'confirmed') {
+            $('viewer-actions').innerHTML =
+              '<button class="ok" data-act="confirmed" data-id="' + esc(id) + '">Payment OK – Confirm + WhatsApp</button>' +
+              '<button class="bad" data-act="rejected" data-id="' + esc(id) + '">Reject</button>';
+          }
+        } catch (e) {
+          if (e.message !== 'unauthorised') $('viewer-body').innerHTML = '<div class="msg error">' + esc(e.message) + '</div>';
+        }
+      }
+
+      function closeViewer() {
+        $('viewer').classList.remove('open');
+        $('viewer-body').innerHTML = '';
+        if (viewerUrl) { URL.revokeObjectURL(viewerUrl); viewerUrl = ''; }
+      }
+
+      function onAction(e) {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const act = btn.getAttribute('data-act');
+        if (act === 'slip') openSlip(id); else setStatus(id, act);
+      }
+
+      function setMode(newMode) {
+        mode = newMode;
+        $('pending').classList.toggle('primary', mode === 'pending');
+        load();
+      }
+
+      $('login').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        password = $('password').value;
+        try {
+          await apiJson('/bookings?pending=1');
+        } catch (err) {
+          if (err.message !== 'unauthorised') showLogin(err.message);
+          return;
+        }
+        try { sessionStorage.setItem('adminPw', password); } catch (err) {}
+        $('password').value = '';
+        $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false;
+        setMode('pending');
+      });
+
+      $('logout').addEventListener('click', () => showLogin(''));
+      $('date').addEventListener('change', () => setMode('date'));
+      $('prev').addEventListener('click', () => { $('date').value = shiftDate($('date').value, -1); setMode('date'); });
+      $('next').addEventListener('click', () => { $('date').value = shiftDate($('date').value, 1); setMode('date'); });
+      $('today').addEventListener('click', () => { $('date').value = lankaToday(); setMode('date'); });
+      $('pending').addEventListener('click', () => setMode('pending'));
+      $('list').addEventListener('click', onAction);
+      $('viewer-actions').addEventListener('click', onAction);
+      $('viewer-close').addEventListener('click', closeViewer);
+      $('viewer').addEventListener('click', (e) => { if (e.target === $('viewer')) closeViewer(); });
+
+      $('date').value = lankaToday();
+      if (password) {
+        $('login').hidden = true; $('app').hidden = false; $('logout').hidden = false;
+        setMode('pending');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -43,3 +43,7 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+
+# Cloudflare local preview data (test bookings, slips)
+.wrangler/
+.dev.vars

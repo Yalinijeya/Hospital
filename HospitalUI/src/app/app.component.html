@@ -21,6 +21,9 @@
       <li class="nav-item" [class.active]="activeSection === 'treatments'">
         <a (click)="scrollTo('treatments')">Treatments</a>
       </li>
+      <li class="nav-item" [class.active]="activeSection === 'booking'">
+        <a (click)="scrollTo('booking')">Book Appointment</a>
+      </li>
       <li class="nav-item" [class.active]="activeSection === 'contact'">
         <a (click)="scrollTo('contact')">Location & Contact</a>
       </li>
@@ -45,11 +48,11 @@
           herbal solutions.
         </p>
         <div class="hero-buttons">
-          <button class="btn btn-primary" (click)="scrollTo('treatments')">
-            <i class="fa-solid fa-mortar-pestle"></i> Explore Treatments
+          <button class="btn btn-primary" (click)="scrollTo('booking')">
+            <i class="fa-solid fa-calendar-check"></i> Book Appointment
           </button>
-          <button class="btn btn-outline-white" (click)="scrollTo('contact')">
-            <i class="fa-solid fa-location-dot"></i> Contact Hospital
+          <button class="btn btn-outline-white" (click)="scrollTo('treatments')">
+            <i class="fa-solid fa-mortar-pestle"></i> Explore Treatments
           </button>
         </div>
 
@@ -287,6 +290,11 @@
         Open: Mon - Thu & Sat - Sun (4:00 PM - 6:00 PM) • Friday Closed • Inuvil, Jaffna
       </p>
     </div>
+  </section>
+
+  <!-- ONLINE APPOINTMENT BOOKING (bank transfer + slip) -->
+  <section id="booking" class="booking-section">
+    <app-booking></app-booking>
   </section>
 
   <!-- CONTACT & GEOGRAPHICAL LOCATION SHOWCASE -->
