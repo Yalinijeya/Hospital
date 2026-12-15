@@ -377,20 +377,20 @@
         <form (ngSubmit)="submitContactForm()" #contactForm="ngForm">
           <div class="form-group">
             <label class="form-label" for="name">Your Name *</label>
-            <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Sivakumar Ratnam"
+            <input type="text" id="name" name="name" class="form-input" placeholder="Your full name"
               [(ngModel)]="contactData.name" required />
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
             <div class="form-group">
               <label class="form-label" for="phone">Phone Number *</label>
-              <input type="tel" id="phone" name="phone" class="form-input" placeholder="e.g. 0770423696"
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="e.g. 0771234567"
                 [(ngModel)]="contactData.phone" required />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="email">Email Address</label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="e.g. siva@gmail.com"
+              <input type="email" id="email" name="email" class="form-input" placeholder="e.g. yourname@gmail.com"
                 [(ngModel)]="contactData.email" />
             </div>
           </div>
