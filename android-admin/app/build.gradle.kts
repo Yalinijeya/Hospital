@@ -18,8 +18,8 @@ android {
         applicationId = "lk.org.sellappasiddhaayurvedichospital.admin"
         minSdk = 24  // required by androidbrowserhelper (Android 7.0+)
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     signingConfigs {
